@@ -923,3 +923,174 @@ body {
     padding-bottom: 2.5rem;
   }
 }
+
+
+/* Phase 2: Staff & Owner Stock / Billing Dashboard */
+.dash-main {
+  padding: 2rem 0 4rem;
+  min-height: calc(100vh - 140px);
+  background: var(--surface);
+}
+
+.login-box {
+  max-width: 440px;
+  margin: 2rem auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--green-900);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.dash-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--gold-100);
+  border: 1px solid var(--gold-500);
+  color: var(--green-950);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.dash-tab {
+  min-height: 46px;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dash-tab.active {
+  background: var(--green-900);
+  color: var(--white);
+  border-color: var(--green-900);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.kpi-card strong {
+  font-size: 1.35rem;
+  color: var(--green-900);
+}
+
+.panel-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card h2,
+.panel-card h3 {
+  margin-top: 0;
+  color: var(--green-900);
+}
+
+.dash-split {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 920px) {
+  .dash-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--green-100);
+  color: var(--green-900);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.invoice-item-row {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.65rem;
+  background: var(--surface);
+}
+
+@media (min-width: 720px) {
+  .invoice-item-row {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.btn-danger-outline {
+  background: var(--white);
+  color: var(--danger);
+  border-color: #fecdca;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}

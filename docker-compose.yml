@@ -55,6 +55,9 @@ services:
       PORT: 4000
       NODE_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER:-retina_user}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@database:5432/${POSTGRES_DB:-retina_rice}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      BOOTSTRAP_OWNER_PASSWORD: ${BOOTSTRAP_OWNER_PASSWORD:-}
       AI_SERVICE_URL: http://ai:8000
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
       BUSINESS_WHATSAPP_NUMBER: ${BUSINESS_WHATSAPP_NUMBER:-}

@@ -6,8 +6,13 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { createHealthRouter } from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
 import { createChatRouter } from './routes/chat.js';
+import { createAuthRouter } from './routes/auth.js';
+import { createSettingsRouter } from './routes/settings.js';
+import { createStockRouter } from './routes/stock.js';
+import { createInvoicesRouter } from './routes/invoices.js';
+import { createEnquiriesAdminRouter } from './routes/enquiries.js';
 
-export function createApp({ repository, config, fetchImpl = fetch }) {
+export function createApp({ repository, phase2Repo = null, config, fetchImpl = fetch }) {
   const app = express();
 
   app.set('trust proxy', 1);
@@ -15,11 +20,11 @@ export function createApp({ repository, config, fetchImpl = fetch }) {
   app.use(
     cors({
       origin: config.corsOrigins,
-      methods: ['GET', 'POST', 'OPTIONS'],
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization']
     })
   );
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '128kb' }));
   app.use('/api', publicApiLimiter);
 
   app.use(
@@ -38,6 +43,17 @@ export function createApp({ repository, config, fetchImpl = fetch }) {
       fetchImpl
     })
   );
+
+  if (phase2Repo) {
+    app.use('/api/auth', createAuthRouter({ phase2Repo, config }));
+    app.use('/api/settings', createSettingsRouter({ phase2Repo, config }));
+    app.use('/api/stock', createStockRouter({ phase2Repo, config }));
+    app.use(
+      '/api/invoices',
+      createInvoicesRouter({ phase2Repo, publicRepo: repository, config })
+    );
+    app.use('/api/enquiries', createEnquiriesAdminRouter({ phase2Repo, config }));
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

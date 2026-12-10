@@ -33,7 +33,7 @@
 
 ## Phase Status
 - **Phase 1 (Implemented & Verified):** Public website, rice/wheat/pulses/flour catalog (grades & 25/26/30/50 kg bag sizes), bag-to-kg/quintal/ton calculator, transactional bulk enquiry form with duplicate protection & audit logging, WhatsApp enquiry action, owners directory, configurable GST/address/hours settings, EN/GU bilingual UI, and workable Python AI chatbot.
-- **Phase 2 (Next):** Staff & 3-owner RBAC login (JWT + hashed passwords), product lots & rice mill tracking, automatic stock in bags/kg/quintals/tons, purchases/sales/returns, automatic GST invoices with PDF & WhatsApp sharing.
+- **Phase 2 (Implemented & Verified):** Staff & 3-owner RBAC login (`owner`, `manager`, `billing_staff`, `storekeeper` with JWT + bcrypt hashed passwords), stock lots with variety/grade/brand/bag size (25/26/30/50 kg)/lot number/rice mill, live stock in bags/kg/quintals/tons, purchases/sales/returns with automatic transactional stock updates, automatic sequential invoices (`RR-INV-YYYY-XXXX`), downloadable PDF invoices & WhatsApp invoice sharing, and CA-configurable GST rate & HSN code settings (`/dashboard.html`).
 - **Phase 3 (Planned):** Customer & supplier ledgers, partial payments, credit limits/due dates, transport/labour/broker expenses, lot-cost profit calculation.
 - **Phase 4 (Planned):** Daily/monthly/stock/outstanding/profit reports with Excel & PDF export, employee activity logs.
 

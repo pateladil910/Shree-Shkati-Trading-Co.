@@ -11,6 +11,33 @@ export class DuplicateEnquiryError extends Error {
   }
 }
 
+export class DuplicateEntryError extends Error {
+  constructor(message = 'A matching record already exists.') {
+    super(message);
+    this.name = 'DuplicateEntryError';
+    this.statusCode = 409;
+    this.code = 'DUPLICATE_ENTRY';
+  }
+}
+
+export class InsufficientStockError extends Error {
+  constructor(message = 'Insufficient stock available for this lot.') {
+    super(message);
+    this.name = 'InsufficientStockError';
+    this.statusCode = 400;
+    this.code = 'INSUFFICIENT_STOCK';
+  }
+}
+
+export class NotFoundError extends Error {
+  constructor(message = 'Requested resource was not found.') {
+    super(message);
+    this.name = 'NotFoundError';
+    this.statusCode = 404;
+    this.code = 'NOT_FOUND';
+  }
+}
+
 export class ValidationError extends Error {
   constructor(message, details = []) {
     super(message);

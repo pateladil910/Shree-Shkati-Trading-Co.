@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETINA RICE — Staff &amp; Owner Stock &amp; Billing Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#1B4332"/>
+            <path d="M18 7C14 11 13 17 18 24C23 17 22 11 18 7Z" fill="#E9C46A"/>
+            <path d="M11 14C10 19 13 24 18 27C16 22 14 18 11 14Z" fill="#D4A373"/>
+            <path d="M25 14C26 19 23 24 18 27C20 22 22 18 25 14Z" fill="#D4A373"/>
+            <path d="M18 24V30" stroke="#FAFBF8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>RETINA RICE</strong>
+          <small>Phase 2 • Stock &amp; Billing Portal</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">Public Website</a>
+        <button type="button" id="logoutBtn" class="btn btn-accent btn-sm" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="container">
+      <!-- Login View -->
+      <section id="loginView" class="login-box">
+        <span class="section-tag">OWNER &amp; STAFF ACCESS</span>
+        <h1 style="margin-top:0.25rem; color: var(--green-900);">Sign in to RETINA RICE</h1>
+        <p class="muted-text">Role-based access for Partners (Alpesh, Manish, Mukesh) and Staff.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="e.g. alpesh, manish, mukesh" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" />
+          </div>
+          <div id="loginFeedback" class="form-feedback" hidden></div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg btn-block">Sign In</button>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard View -->
+      <section id="dashboardView" hidden>
+        <div class="dash-topbar">
+          <div>
+            <h1 style="margin:0; color: var(--green-900);">Welcome, <span id="currentUserName"></span></h1>
+            <span class="role-badge" id="currentUserRole"></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="refreshAllBtn" class="btn btn-outline btn-sm">Refresh Data</button>
+            <button type="button" id="togglePasswordCardBtn" class="btn btn-outline btn-sm">Change Password</button>
+          </div>
+        </div>
+
+        <div id="changePasswordCard" class="panel-card" hidden>
+          <h3>Change Your Password</h3>
+          <form id="changePasswordForm" class="form-grid-3">
+            <div class="form-group">
+              <label for="cpCurrent">Current Password</label>
+              <input type="password" id="cpCurrent" required />
+            </div>
+            <div class="form-group">
+              <label for="cpNew">New Password (min 8 chars)</label>
+              <input type="password" id="cpNew" required minlength="8" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+          <div id="cpFeedback" class="form-feedback" hidden></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="dash-tab active" data-tab="stock">Stock &amp; Lots</button>
+          <button type="button" class="dash-tab" data-tab="billing">Billing &amp; Invoices</button>
+          <button type="button" class="dash-tab" data-tab="enquiries">Public Enquiries</button>
+          <button type="button" class="dash-tab" data-tab="settings">GST Settings &amp; Users</button>
+        </div>
+
+        <div id="globalDashFeedback" class="form-feedback" hidden></div>
+
+        <!-- Tab 1: Stock & Lots -->
+        <div id="tab-stock" class="tab-pane">
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Stock (Bags)</span><strong id="kpiBags">0</strong></div>
+            <div class="kpi-card"><span>Total Stock (Kg)</span><strong id="kpiKg">0 kg</strong></div>
+            <div class="kpi-card"><span>Total Stock (Quintals)</span><strong id="kpiQuintals">0</strong></div>
+            <div class="kpi-card"><span>Total Stock (Metric Tons)</span><strong id="kpiTons">0</strong></div>
+          </div>
+
+          <div class="dash-split">
+            <div class="panel-card" id="createLotCard">
+              <h3>Add New Stock Lot</h3>
+              <form id="createLotForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="lotProduct">Product / Variety *</label>
+                    <select id="lotProduct" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="lotNumber">Lot Number *</label>
+                    <input type="text" id="lotNumber" required placeholder="e.g. LOT-2026-01" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="lotMill">Rice Mill / Source *</label>
+                    <input type="text" id="lotMill" required placeholder="Mill or supplier name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="lotBagSize">Bag Size *</label>
+                    <select id="lotBagSize" required>
+                      <option value="25">25 kg</option>
+                      <option value="26">26 kg</option>
+                      <option value="30">30 kg</option>
+                      <option value="50">50 kg</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="lotOpeningBags">Opening Bags</label>
+                    <input type="number" id="lotOpeningBags" min="0" step="any" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="lotCost">Cost per Bag (INR)</label>
+                    <input type="number" id="lotCost" min="0" step="any" value="0" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Stock Lot</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3>Record Purchase / Sale / Return</h3>
+              <form id="stockTxForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="txType">Transaction Type *</label>
+                    <select id="txType" required>
+                      <option value="purchase">Purchase (+ Stock)</option>
+                      <option value="sale">Sale (- Stock)</option>
+                      <option value="sale_return">Sale Return (+ Stock)</option>
+                      <option value="purchase_return">Purchase Return (- Stock)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="txLot">Lot *</label>
+                    <select id="txLot" required></select>
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="txParty">Party / Mill Name *</label>
+                    <input type="text" id="txParty" required placeholder="Supplier or buyer" />
+                  </div>
+                  <div class="form-group">
+                    <label for="txBags">Bags *</label>
+                    <input type="number" id="txBags" required min="0.1" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="txRate">Rate / Bag (INR)</label>
+                    <input type="number" id="txRate" min="0" step="any" value="0" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="txNotes">Notes</label>
+                  <input type="text" id="txNotes" placeholder="Optional vehicle / challan note" />
+                </div>
+                <button type="submit" class="btn btn-accent btn-block">Post Stock Transaction</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Current Stock Lots</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Variety &amp; Grade</th>
+                    <th>Lot / Rice Mill</th>
+                    <th>Pack</th>
+                    <th>Bags</th>
+                    <th>Kg</th>
+                    <th>Quintals</th>
+                    <th>Tons</th>
+                    <th>HSN / GST</th>
+                  </tr>
+                </thead>
+                <tbody id="lotsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Recent Stock Movements</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th>Lot / Variety</th>
+                    <th>Party</th>
+                    <th>Bags</th>
+                    <th>Kg</th>
+                    <th>By</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Billing & Invoices -->
+        <div id="tab-billing" class="tab-pane" hidden>
+          <div class="panel-card">
+            <h3>Create Wholesale Invoice (Updates Stock Automatically)</h3>
+            <form id="createInvoiceForm">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="invType">Invoice Type *</label>
+                  <select id="invType" required>
+                    <option value="sale">Sale Invoice (- Stock)</option>
+                    <option value="sale_return">Sale Return (+ Stock)</option>
+                    <option value="purchase">Purchase Bill (+ Stock)</option>
+                    <option value="purchase_return">Purchase Return (- Stock)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="invPartyName">Party / Buyer Name *</label>
+                  <input type="text" id="invPartyName" required placeholder="Customer or supplier firm" />
+                </div>
+                <div class="form-group">
+                  <label for="invPartyPhone">WhatsApp / Phone</label>
+                  <input type="tel" id="invPartyPhone" placeholder="9198XXXXXXXX" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="invPartyCity">City</label>
+                  <input type="text" id="invPartyCity" placeholder="City" />
+                </div>
+                <div class="form-group">
+                  <label for="invPartyGstin">Party GSTIN (Optional)</label>
+                  <input type="text" id="invPartyGstin" placeholder="GSTIN if registered" />
+                </div>
+              </div>
+
+              <div id="invoiceItemsContainer"></div>
+              <div class="btn-row" style="margin-bottom:1rem;">
+                <button type="button" id="addInvoiceItemBtn" class="btn btn-outline btn-sm">+ Add Item Row</button>
+              </div>
+
+              <div class="info-callout" id="invoicePreviewTotals">
+                Subtotal: INR 0.00 • GST: INR 0.00 • Grand Total: INR 0.00
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Generate Automatic Invoice</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Invoices History</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice No.</th>
+                    <th>Type</th>
+                    <th>Party</th>
+                    <th>Subtotal</th>
+                    <th>GST</th>
+                    <th>Grand Total</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Public Enquiries -->
+        <div id="tab-enquiries" class="tab-pane" hidden>
+          <div class="panel-card">
+            <h3>Website Bulk Enquiries</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref Code</th>
+                    <th>Customer</th>
+                    <th>City &amp; Phone</th>
+                    <th>Commodity &amp; Qty</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Settings & Users -->
+        <div id="tab-settings" class="tab-pane" hidden>
+          <div class="panel-card">
+            <h3>CA-Confirmed GST Rate &amp; HSN Code Settings</h3>
+            <p class="muted-text">GST rate and HSN code depend on packing. Update values once confirmed by your CA.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>HSN Code</th>
+                    <th>GST %</th>
+                    <th>CA Confirmed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="gstSettingsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card" id="usersManagementCard">
+            <h3>Owners &amp; Staff Users</h3>
+            <form id="createUserForm" class="form-grid-3" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label for="newUsername">Username *</label>
+                <input type="text" id="newUsername" required placeholder="e.g. staff_raju" />
+              </div>
+              <div class="form-group">
+                <label for="newFullName">Full Name *</label>
+                <input type="text" id="newFullName" required placeholder="Staff full name" />
+              </div>
+              <div class="form-group">
+                <label for="newUserRole">Role *</label>
+                <select id="newUserRole" required>
+                  <option value="billing_staff">Billing Staff</option>
+                  <option value="storekeeper">Storekeeper</option>
+                  <option value="manager">Manager</option>
+                  <option value="owner">Owner</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newUserPassword">Initial Password *</label>
+                <input type="password" id="newUserPassword" required minlength="8" placeholder="Min 8 characters" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Create User</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
