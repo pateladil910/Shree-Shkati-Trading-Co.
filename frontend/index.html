@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETINA RICE — Wholesale Rice, Wheat, Pulses &amp; Flour</title>
+  <meta name="description" content="RETINA RICE wholesale supply of rice varieties, wheat, pulses, and flour in 25, 26, 30, and 50 kg packs. Send bulk enquiries directly." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RETINA RICE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#1B4332"/>
+            <path d="M18 7C14 11 13 17 18 24C23 17 22 11 18 7Z" fill="#E9C46A"/>
+            <path d="M11 14C10 19 13 24 18 27C16 22 14 18 11 14Z" fill="#D4A373"/>
+            <path d="M25 14C26 19 23 24 18 27C20 22 22 18 25 14Z" fill="#D4A373"/>
+            <path d="M18 24V30" stroke="#FAFBF8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brandName">RETINA RICE</strong>
+          <small data-i18n="brandSubtitle">Wholesale Agro Commodities</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#varieties" data-i18n="navVarieties">Varieties</a>
+        <a href="#enquiry" data-i18n="navEnquiry">Bulk Enquiry</a>
+        <a href="#owners" data-i18n="navOwners">Owners</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm" aria-label="Switch language">
+          EN / ગુજરાતી
+        </button>
+        <a href="#enquiry" class="btn btn-accent btn-sm header-cta" data-i18n="ctaBulkEnquiry">
+          Bulk Enquiry
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#varieties" class="mobile-nav-link" data-i18n="navVarieties">Varieties</a>
+      <a href="#enquiry" class="mobile-nav-link" data-i18n="navEnquiry">Bulk Enquiry</a>
+      <a href="#owners" class="mobile-nav-link" data-i18n="navOwners">Owners</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+      <a href="#enquiry" class="btn btn-accent btn-block mobile-nav-link" data-i18n="ctaBulkEnquiry">Bulk Enquiry</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow" data-i18n="heroEyebrow">WHOLESALE TRADE &amp; BULK SUPPLY</span>
+          <h1 data-i18n="heroTitle">RETINA RICE — Reliable Wholesale Rice, Wheat, Pulses &amp; Flour</h1>
+          <p class="hero-lead" data-i18n="heroSubtitle">
+            Direct wholesale supply in commercial 25 kg, 26 kg, 30 kg, and 50 kg bags for traders, retailers, caterers, and institutional buyers.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#varieties" class="btn btn-accent btn-lg" data-i18n="heroBtnVarieties">
+              View Varieties &amp; Bag Sizes
+            </a>
+            <a href="#enquiry" class="btn btn-primary-light btn-lg" data-i18n="heroBtnEnquiry">
+              Send Bulk Enquiry
+            </a>
+            <button type="button" id="heroWhatsappBtn" class="btn btn-whatsapp btn-lg">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="btnWhatsapp">WhatsApp Enquiry</span>
+            </button>
+            <button type="button" id="heroAiBtn" class="btn btn-outline-light btn-lg">
+              <span aria-hidden="true">✨</span>
+              <span data-i18n="btnAskAi">Ask AI Assistant</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Wholesale Overview">
+          <h2 class="panel-title" data-i18n="panelTitle">At a Glance</h2>
+          <ul class="panel-list">
+            <li>
+              <span class="panel-label" data-i18n="panelCommoditiesLabel">Commodities</span>
+              <strong data-i18n="panelCommoditiesVal">Rice, Wheat, Pulses &amp; Flour</strong>
+            </li>
+            <li>
+              <span class="panel-label" data-i18n="panelPackingLabel">Standard Bag Sizes</span>
+              <strong>25 kg • 26 kg • 30 kg • 50 kg</strong>
+            </li>
+            <li>
+              <span class="panel-label" data-i18n="panelUnitsLabel">Order Units</span>
+              <strong data-i18n="panelUnitsVal">Bags, Kg, Quintals &amp; Tons</strong>
+            </li>
+            <li>
+              <span class="panel-label" data-i18n="panelGstLabel">GST &amp; HSN</span>
+              <strong data-i18n="panelGstVal">Packing-based (CA confirmation)</strong>
+            </li>
+          </ul>
+          <a href="#calculator" class="btn btn-outline btn-block" data-i18n="panelCalcBtn">
+            Open Bag &amp; Weight Calculator
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Varieties & Catalog Section -->
+    <section class="section" id="varieties">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="catalogTag">WHOLESALE CATALOG</span>
+            <h2 data-i18n="catalogTitle">Rice Varieties &amp; Wholesale Commodities</h2>
+            <p class="section-desc" data-i18n="catalogDesc">
+              Filter by category or search a variety. Click any item to pre-fill a bulk enquiry.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Commodity Categories">
+            <button type="button" class="filter-tab active" data-category="all" data-i18n="catAll">All</button>
+            <button type="button" class="filter-tab" data-category="rice" data-i18n="catRice">Rice</button>
+            <button type="button" class="filter-tab" data-category="wheat" data-i18n="catWheat">Wheat</button>
+            <button type="button" class="filter-tab" data-category="pulses" data-i18n="catPulses">Pulses</button>
+            <button type="button" class="filter-tab" data-category="flour" data-i18n="catFlour">Flour</button>
+          </div>
+
+          <div class="search-box">
+            <label for="catalogSearch" class="sr-only" data-i18n="searchLabel">Search varieties</label>
+            <input type="search" id="catalogSearch" placeholder="Search variety, grade (e.g. 1121, Kolam, Wheat)..." data-i18n-placeholder="searchPlaceholder" />
+          </div>
+        </div>
+
+        <div id="catalogStatus" class="status-banner" hidden></div>
+        <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Wholesale Bag & Weight Calculator -->
+    <section class="section section-tinted" id="calculator">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-info">
+            <span class="section-tag" data-i18n="calcTag">QUICK PLANNING TOOL</span>
+            <h2 data-i18n="calcTitle">Bag, Kg, Quintal &amp; Ton Calculator</h2>
+            <p data-i18n="calcDesc">
+              Convert your wholesale requirement between bags (25/26/30/50 kg), kilograms, quintals, and metric tons before sending an enquiry.
+            </p>
+          </div>
+
+          <div class="calc-controls">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calcQty" data-i18n="calcQtyLabel">Quantity</label>
+                <input type="number" id="calcQty" min="1" step="any" value="40" />
+              </div>
+              <div class="form-group">
+                <label for="calcUnit" data-i18n="calcUnitLabel">Unit</label>
+                <select id="calcUnit">
+                  <option value="bags" data-i18n="unitBags">Bags</option>
+                  <option value="kg" data-i18n="unitKg">Kg</option>
+                  <option value="quintals" data-i18n="unitQuintals">Quintals</option>
+                  <option value="tons" data-i18n="unitTons">Tons</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="calcBagSize" data-i18n="calcBagLabel">Bag Size</label>
+                <select id="calcBagSize">
+                  <option value="25">25 kg</option>
+                  <option value="26" selected>26 kg</option>
+                  <option value="30">30 kg</option>
+                  <option value="50">50 kg</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-output" id="calcOutput" aria-live="polite">
+              <div class="calc-metric"><span data-i18n="calcBagsOut">Bags</span><strong id="outBags">40</strong></div>
+              <div class="calc-metric"><span data-i18n="calcKgOut">Kilograms</span><strong id="outKg">1,040 kg</strong></div>
+              <div class="calc-metric"><span data-i18n="calcQuintalsOut">Quintals</span><strong id="outQuintals">10.40</strong></div>
+              <div class="calc-metric"><span data-i18n="calcTonsOut">Metric Tons</span><strong id="outTons">1.040</strong></div>
+            </div>
+
+            <button type="button" id="applyCalcToEnquiryBtn" class="btn btn-primary btn-block" data-i18n="calcApplyBtn">
+              Use This Quantity in Bulk Enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Enquiry Form Section -->
+    <section class="section" id="enquiry">
+      <div class="container">
+        <div class="enquiry-layout">
+          <div class="enquiry-intro">
+            <span class="section-tag" data-i18n="enqTag">DIRECT WHOLESALE DESK</span>
+            <h2 data-i18n="enqTitle">Send a Bulk Enquiry</h2>
+            <p data-i18n="enqDesc">
+              Share your required commodity, grade, bag size, and quantity. Every enquiry is saved securely with a reference code for quick follow-up.
+            </p>
+            <div class="info-callout">
+              <strong data-i18n="enqNoteTitle">Rates, GST &amp; HSN Note</strong>
+              <p id="gstNoteDisplay" data-i18n="enqNoteBody">
+                GST rate and HSN code depend on packing and are pending CA confirmation. Wholesale pricing is shared directly upon enquiry based on current lots.
+              </p>
+            </div>
+            <button type="button" id="directWhatsappBtn" class="btn btn-whatsapp btn-lg btn-block">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="btnWhatsappDirect">Message Directly on WhatsApp</span>
+            </button>
+          </div>
+
+          <form id="enquiryForm" class="enquiry-form" novalidate>
+            <input type="hidden" id="enqProductId" name="productId" value="" />
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="enqName"><span data-i18n="lblName">Your Name</span> *</label>
+                <input type="text" id="enqName" name="customerName" required minlength="2" maxlength="140" placeholder="Full name" data-i18n-placeholder="phName" />
+              </div>
+              <div class="form-group">
+                <label for="enqBusiness" data-i18n="lblBusiness">Firm / Shop Name</label>
+                <input type="text" id="enqBusiness" name="businessName" maxlength="180" placeholder="Optional trading firm name" data-i18n-placeholder="phBusiness" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="enqPhone"><span data-i18n="lblPhone">Phone / WhatsApp</span> *</label>
+                <input type="tel" id="enqPhone" name="phone" required placeholder="+91 98XXXXXXXX" data-i18n-placeholder="phPhone" />
+              </div>
+              <div class="form-group">
+                <label for="enqCity"><span data-i18n="lblCity">City / Delivery Location</span> *</label>
+                <input type="text" id="enqCity" name="city" required minlength="2" maxlength="120" placeholder="City or district" data-i18n-placeholder="phCity" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="enqCommodity"><span data-i18n="lblCommodity">Commodity / Variety</span> *</label>
+                <select id="enqCommoditySelect" aria-label="Select Commodity">
+                  <option value="" data-i18n="phSelectCommodity">Select a variety or type custom below</option>
+                </select>
+                <input type="text" id="enqCommodity" name="commodityLabel" required minlength="2" maxlength="160" placeholder="e.g. 1121 Steam Basmati Rice" class="mt-xs" data-i18n-placeholder="phCommodity" />
+              </div>
+              <div class="form-group">
+                <label for="enqGrade" data-i18n="lblGrade">Grade / Quality Preference</label>
+                <input type="text" id="enqGrade" name="gradeRequested" maxlength="120" placeholder="e.g. Extra Long Grain / Sortex Clean" data-i18n-placeholder="phGrade" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="enqBagSize" data-i18n="lblBagSize">Bag Size</label>
+                <select id="enqBagSize" name="bagSizeKg">
+                  <option value="" data-i18n="bagFlexible">Flexible / Mixed</option>
+                  <option value="25">25 kg</option>
+                  <option value="26">26 kg</option>
+                  <option value="30">30 kg</option>
+                  <option value="50">50 kg</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="enqQty"><span data-i18n="lblQty">Quantity</span> *</label>
+                <input type="number" id="enqQty" name="quantityValue" required min="1" step="any" placeholder="e.g. 50" />
+              </div>
+              <div class="form-group">
+                <label for="enqUnit"><span data-i18n="lblUnit">Unit</span> *</label>
+                <select id="enqUnit" name="quantityUnit" required>
+                  <option value="bags" data-i18n="unitBags">Bags</option>
+                  <option value="kg" data-i18n="unitKg">Kg</option>
+                  <option value="quintals" data-i18n="unitQuintals">Quintals</option>
+                  <option value="tons" data-i18n="unitTons">Tons</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="enqEmail" data-i18n="lblEmail">Email (Optional)</label>
+              <input type="email" id="enqEmail" name="email" maxlength="160" placeholder="Optional email address" data-i18n-placeholder="phEmail" />
+            </div>
+
+            <div class="form-group">
+              <label for="enqNotes" data-i18n="lblNotes">Additional Notes</label>
+              <textarea id="enqNotes" name="notes" rows="3" maxlength="1000" placeholder="Delivery schedule, transport preference, or packing notes..." data-i18n-placeholder="phNotes"></textarea>
+            </div>
+
+            <div id="enquiryFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" id="enqSubmitBtn" class="btn btn-primary btn-lg btn-block" data-i18n="btnSubmitEnquiry">
+                Submit Bulk Enquiry
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owners Section -->
+    <section class="section section-tinted" id="owners">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag" data-i18n="ownersTag">LEADERSHIP</span>
+          <h2 data-i18n="ownersTitle">Managing Partners</h2>
+          <p class="section-desc" data-i18n="ownersDesc">
+            RETINA RICE is led by three partners overseeing procurement, grading, and wholesale dispatch.
+          </p>
+        </div>
+
+        <div id="ownersGrid" class="owners-grid">
+          <article class="owner-card">
+            <div class="owner-avatar" aria-hidden="true">PA</div>
+            <h3>Patel Alpeshkumar Prahaladbhai</h3>
+            <p data-i18n="partnerRole">Partner</p>
+          </article>
+          <article class="owner-card">
+            <div class="owner-avatar" aria-hidden="true">PM</div>
+            <h3>Patel Manishkumar Prahaladbhai</h3>
+            <p data-i18n="partnerRole">Partner</p>
+          </article>
+          <article class="owner-card">
+            <div class="owner-avatar" aria-hidden="true">PM</div>
+            <h3>Patel Mukeshkumar Revabhai</h3>
+            <p data-i18n="partnerRole">Partner</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, GST & Business Hours -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="contactTag">BUSINESS DETAILS</span>
+            <h2 data-i18n="contactTitle">Address, GST &amp; Working Hours</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3 data-i18n="lblAddress">Business Address</h3>
+            <p id="addressValue">To be updated (Configure via Business Settings)</p>
+          </article>
+          <article class="contact-card">
+            <h3 data-i18n="lblGst">GST Number &amp; Tax Note</h3>
+            <p><strong id="gstNumberValue">Pending update / CA confirmation</strong></p>
+            <p class="muted-text" id="gstPolicyText">GST rate and HSN code depend on packing and are pending CA confirmation.</p>
+          </article>
+          <article class="contact-card">
+            <h3 data-i18n="lblHours">Business Hours</h3>
+            <p id="hoursValue">To be updated (Configure via Business Settings)</p>
+          </article>
+          <article class="contact-card">
+            <h3 data-i18n="lblDirectContact">Direct Connect</h3>
+            <p><span data-i18n="lblPhoneShort">Phone:</span> <strong id="contactPhoneValue">To be updated</strong></p>
+            <p><span data-i18n="lblEmailShort">Email:</span> <strong id="contactEmailValue">To be updated</strong></p>
+            <button type="button" id="contactWhatsappBtn" class="btn btn-whatsapp btn-block mt-sm">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="btnWhatsapp">WhatsApp Enquiry</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RETINA RICE</strong>
+        <p data-i18n="footerTagline">Wholesale Rice, Wheat, Pulses &amp; Flour</p>
+      </div>
+      <div class="footer-links">
+        <a href="#varieties" data-i18n="navVarieties">Varieties</a>
+        <a href="#enquiry" data-i18n="navEnquiry">Bulk Enquiry</a>
+        <a href="#owners" data-i18n="navOwners">Owners</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp + AI Chatbot Dock -->
+  <div class="floating-dock">
+    <button type="button" id="floatingWhatsappBtn" class="fab fab-whatsapp" aria-label="Open WhatsApp Enquiry" title="WhatsApp Enquiry">
+      <span>💬</span>
+      <span class="fab-label" data-i18n="fabWhatsapp">WhatsApp</span>
+    </button>
+    <button type="button" id="chatbotToggleBtn" class="fab fab-ai" aria-expanded="false" aria-controls="chatbotPanel">
+      <span>✨</span>
+      <span class="fab-label" data-i18n="fabAi">AI Assistant</span>
+    </button>
+  </div>
+
+  <!-- AI Chatbot Drawer -->
+  <aside class="chatbot-panel" id="chatbotPanel" aria-label="RETINA RICE AI Assistant" hidden>
+    <div class="chatbot-header">
+      <div>
+        <strong data-i18n="chatTitle">RETINA AI Assistant</strong>
+        <small data-i18n="chatSubtitle">Varieties • Bag Calculator • Bulk Enquiry</small>
+      </div>
+      <div class="chatbot-header-actions">
+        <button type="button" id="chatResetBtn" class="icon-btn" title="New Chat" aria-label="New Chat">↺</button>
+        <button type="button" id="chatCloseBtn" class="icon-btn" title="Close" aria-label="Close Chat">✕</button>
+      </div>
+    </div>
+
+    <div id="chatMessages" class="chatbot-messages" aria-live="polite"></div>
+
+    <div id="chatSuggestions" class="chatbot-suggestions"></div>
+
+    <form id="chatForm" class="chatbot-input-row">
+      <label for="chatInput" class="sr-only">Message AI Assistant</label>
+      <input type="text" id="chatInput" maxlength="600" placeholder="Ask about rice varieties, 5 tons to bags, GST..." data-i18n-placeholder="chatPlaceholder" required />
+      <button type="submit" id="chatSendBtn" class="btn btn-accent" data-i18n="chatSend">Send</button>
+    </form>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
