@@ -10,7 +10,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark" aria-hidden="true"></span>
           <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
             <rect width="36" height="36" rx="10" fill="#1B4332"/>
             <path d="M18 7C14 11 13 17 18 24C23 17 22 11 18 7Z" fill="#E9C46A"/>
@@ -21,7 +21,7 @@
         </span>
         <span class="brand-text">
           <strong>RETINA RICE</strong>
-          <small>Phase 2 • Stock &amp; Billing Portal</small>
+          <small>Stock, Billing &amp; Ledgers Portal</small>
         </span>
       </a>
 
@@ -89,6 +89,8 @@
         <div class="dash-tabs" role="tablist">
           <button type="button" class="dash-tab active" data-tab="stock">Stock &amp; Lots</button>
           <button type="button" class="dash-tab" data-tab="billing">Billing &amp; Invoices</button>
+          <button type="button" class="dash-tab" data-tab="money">Ledgers &amp; Money</button>
+          <button type="button" class="dash-tab" data-tab="profit">Expenses &amp; Profit</button>
           <button type="button" class="dash-tab" data-tab="enquiries">Public Enquiries</button>
           <button type="button" class="dash-tab" data-tab="settings">GST Settings &amp; Users</button>
         </div>
@@ -246,6 +248,18 @@
                   </select>
                 </div>
                 <div class="form-group">
+                  <label for="invPartySelect">Saved Customer / Supplier</label>
+                  <select id="invPartySelect">
+                    <option value="">Walk-in / Custom Party</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="invDueDate">Due Date (Optional)</label>
+                  <input type="date" id="invDueDate" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
                   <label for="invPartyName">Party / Buyer Name *</label>
                   <input type="text" id="invPartyName" required placeholder="Customer or supplier firm" />
                 </div>
@@ -299,7 +313,278 @@
           </div>
         </div>
 
-        <!-- Tab 3: Public Enquiries -->
+        <!-- Tab 3: Ledgers & Money -->
+        <div id="tab-money" class="tab-pane" hidden>
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Receivable</span><strong id="kpiReceivable">INR 0</strong></div>
+            <div class="kpi-card"><span>Total Payable</span><strong id="kpiPayable">INR 0</strong></div>
+            <div class="kpi-card"><span>Overdue Receivable</span><strong id="kpiOverdue">INR 0</strong></div>
+            <div class="kpi-card"><span>Net Profit (Lot Cost)</span><strong id="kpiNetProfitMoney">INR 0</strong></div>
+          </div>
+
+          <div class="dash-split">
+            <div class="panel-card">
+              <h3>Add Customer / Supplier</h3>
+              <form id="createPartyForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="partyType">Party Type *</label>
+                    <select id="partyType" required>
+                      <option value="customer">Customer</option>
+                      <option value="supplier">Supplier / Mill</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="partyName">Party / Firm Name *</label>
+                    <input type="text" id="partyName" required placeholder="Trading firm or mill" />
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="partyPhone">Phone / WhatsApp</label>
+                    <input type="tel" id="partyPhone" placeholder="9198XXXXXXXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="partyCity">City</label>
+                    <input type="text" id="partyCity" placeholder="City" />
+                  </div>
+                  <div class="form-group">
+                    <label for="partyGstin">GSTIN</label>
+                    <input type="text" id="partyGstin" placeholder="Optional GSTIN" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="partyCreditLimit">Credit Limit (INR, 0 = none)</label>
+                    <input type="number" id="partyCreditLimit" min="0" step="any" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="partyCreditDays">Default Credit Days</label>
+                    <input type="number" id="partyCreditDays" min="0" max="365" value="15" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Party</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3>Record Payment (Cash / UPI / Bank)</h3>
+              <form id="recordPaymentForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="payDirection">Direction *</label>
+                    <select id="payDirection" required>
+                      <option value="received">Payment Received (Customer)</option>
+                      <option value="paid">Payment Paid (Supplier)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="payParty">Party *</label>
+                    <select id="payParty" required></select>
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="payMode">Mode *</label>
+                    <select id="payMode" required>
+                      <option value="cash">Cash</option>
+                      <option value="upi">UPI</option>
+                      <option value="bank">Bank Transfer</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="payAmount">Amount (INR) *</label>
+                    <input type="number" id="payAmount" required min="1" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="payDate">Date</label>
+                    <input type="date" id="payDate" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="payInvoice">Specific Invoice (Optional — blank uses FIFO)</label>
+                    <select id="payInvoice">
+                      <option value="">Auto-apply oldest unpaid (FIFO)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="payRef">UTR / Cheque / Reference</label>
+                    <input type="text" id="payRef" placeholder="Optional reference number" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-block">Record Payment</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Overdue Invoices &amp; Reminders</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice No.</th>
+                    <th>Party</th>
+                    <th>Due Date</th>
+                    <th>Days Overdue</th>
+                    <th>Balance Due</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overdueTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Customer &amp; Supplier Ledgers</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code &amp; Name</th>
+                    <th>Type</th>
+                    <th>Credit Limit</th>
+                    <th>Receivable</th>
+                    <th>Payable</th>
+                    <th>Overdue</th>
+                    <th>Ledger</th>
+                  </tr>
+                </thead>
+                <tbody id="partiesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card" id="partyLedgerPanel" hidden>
+            <div class="dash-topbar" style="margin-bottom:0.75rem;">
+              <h3 style="margin:0;">Ledger Statement: <span id="ledgerPartyTitle"></span></h3>
+              <button type="button" id="closeLedgerBtn" class="btn btn-outline btn-sm">Close</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Ref Code</th>
+                    <th>Type / Mode</th>
+                    <th>Debit (+)</th>
+                    <th>Credit (-)</th>
+                    <th>Running Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="partyLedgerBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Expenses & Actual Lot-Cost Profit -->
+        <div id="tab-profit" class="tab-pane" hidden>
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Net Sales Revenue</span><strong id="profRevenue">INR 0</strong></div>
+            <div class="kpi-card"><span>Actual Lot Cost</span><strong id="profLotCost">INR 0</strong></div>
+            <div class="kpi-card"><span>Gross Lot Profit</span><strong id="profGross">INR 0</strong></div>
+            <div class="kpi-card"><span>Expenses (Trans/Lab/Brok)</span><strong id="profExpenses">INR 0</strong></div>
+            <div class="kpi-card"><span>Net Profit</span><strong id="profNet">INR 0</strong></div>
+          </div>
+
+          <div class="dash-split">
+            <div class="panel-card">
+              <h3>Record Expense (Transport / Labour / Broker)</h3>
+              <form id="recordExpenseForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="expCategory">Category *</label>
+                    <select id="expCategory" required>
+                      <option value="transport">Transport</option>
+                      <option value="labour">Labour</option>
+                      <option value="broker_commission">Broker Commission</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="expMode">Payment Mode *</label>
+                    <select id="expMode" required>
+                      <option value="cash">Cash</option>
+                      <option value="upi">UPI</option>
+                      <option value="bank">Bank Transfer</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="expDesc">Description *</label>
+                    <input type="text" id="expDesc" required placeholder="e.g. Truck freight Surat, Hammali, Broker 1%" />
+                  </div>
+                  <div class="form-group">
+                    <label for="expParty">Transporter / Labour / Broker Name</label>
+                    <input type="text" id="expParty" placeholder="Optional payee name" />
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="expAmount">Amount (INR) *</label>
+                    <input type="number" id="expAmount" required min="1" step="any" />
+                  </div>
+                  <div class="form-group">
+                    <label for="expDate">Date</label>
+                    <input type="date" id="expDate" />
+                  </div>
+                  <div class="form-group">
+                    <label for="expInvoice">Linked Invoice (Optional)</label>
+                    <select id="expInvoice">
+                      <option value="">General expense</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Expense</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3>Lot-Wise Actual Profit Breakdown</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Lot / Variety</th>
+                      <th>Bags Sold</th>
+                      <th>Sales Revenue</th>
+                      <th>Actual Lot Cost</th>
+                      <th>Gross Profit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lotProfitTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Expenses History</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Payee</th>
+                    <th>Mode</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Public Enquiries -->
         <div id="tab-enquiries" class="tab-pane" hidden>
           <div class="panel-card">
             <h3>Website Bulk Enquiries</h3>
@@ -320,7 +605,7 @@
           </div>
         </div>
 
-        <!-- Tab 4: Settings & Users -->
+        <!-- Tab 6: Settings & Users -->
         <div id="tab-settings" class="tab-pane" hidden>
           <div class="panel-card">
             <h3>CA-Confirmed GST Rate &amp; HSN Code Settings</h3>

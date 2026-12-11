@@ -2,13 +2,15 @@ import { loadConfig } from './config/env.js';
 import { createPool } from './db/pool.js';
 import { createPostgresRepository } from './db/repository.js';
 import { createPhase2PostgresRepository } from './db/phase2Repository.js';
+import { createPhase3PostgresRepository } from './db/phase3Repository.js';
 import { createApp } from './app.js';
 
 const config = loadConfig();
 const pool = createPool(config);
 const repository = createPostgresRepository(pool, config);
 const phase2Repo = createPhase2PostgresRepository(pool, config);
-const app = createApp({ repository, phase2Repo, config });
+const phase3Repo = createPhase3PostgresRepository(pool);
+const app = createApp({ repository, phase2Repo, phase3Repo, config });
 
 async function start() {
   try {

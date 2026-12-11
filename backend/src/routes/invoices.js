@@ -6,10 +6,13 @@ import { buildInvoicePdfBuffer, buildInvoiceWhatsappShare } from '../services/pd
 
 const createInvoiceSchema = z.object({
   invoiceType: z.enum(['sale', 'sale_return', 'purchase', 'purchase_return']).default('sale'),
+  partyId: z.coerce.number().int().positive().nullable().optional().default(null),
   partyName: z.string().trim().min(2, 'Party name is required').max(160),
   partyPhone: z.string().trim().max(25).optional().default(''),
   partyGstin: z.string().trim().max(25).optional().default(''),
   partyCity: z.string().trim().max(120).optional().default(''),
+  dueDate: z.string().trim().optional().default(''),
+  allowCreditOverride: z.boolean().optional().default(false),
   notes: z.string().trim().max(500).optional().default(''),
   idempotencyKey: z.string().trim().max(80).optional().default(''),
   items: z

@@ -533,24 +533,55 @@ export function createPhase2PostgresRepository(pool, config) {
         }
       }
 
+      let resolvedPartyId = payload.partyId ?? null;
+      let partyName = payload.partyName;
+      let partyPhone = payload.partyPhone || '';
+      let partyGstin = payload.partyGstin || '';
+      let partyCity = payload.partyCity || '';
+      let dueDate = payload.dueDate || null;
+      let partyCreditLimit = 0;
+
+      if (resolvedPartyId) {
+        const partyRes = await client.query('SELECT * FROM parties WHERE id = $1 FOR UPDATE', [
+          resolvedPartyId
+        ]);
+        if (partyRes.rows.length === 0) {
+          throw new NotFoundError('Selected party was not found.');
+        }
+        const party = partyRes.rows[0];
+        partyName = party.name;
+        partyPhone = party.phone || partyPhone;
+        partyGstin = party.gstin || partyGstin;
+        partyCity = party.city || partyCity;
+        partyCreditLimit = Number(party.credit_limit || 0);
+
+        if (!dueDate && Number(party.default_credit_days) > 0 && payload.invoiceType === 'sale') {
+          const d = new Date();
+          d.setDate(d.getDate() + Number(party.default_credit_days));
+          dueDate = d.toISOString().slice(0, 10);
+        }
+      }
+
       const seqRes = await client.query("SELECT nextval('invoice_number_seq')::text AS seq");
       const year = new Date().getFullYear();
       const invoiceNumber = `RR-INV-${year}-${seqRes.rows[0].seq.padStart(4, '0')}`;
 
       const invInsert = await client.query(
         `INSERT INTO invoices (
-           invoice_number, invoice_type, party_name, party_phone,
-           party_gstin, party_city, notes, idempotency_key, created_by
+           invoice_number, invoice_type, party_id, party_name, party_phone,
+           party_gstin, party_city, due_date, notes, idempotency_key, created_by
          )
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
          RETURNING *`,
         [
           invoiceNumber,
           payload.invoiceType,
-          payload.partyName,
-          payload.partyPhone || '',
-          payload.partyGstin || '',
-          payload.partyCity || '',
+          resolvedPartyId,
+          partyName,
+          partyPhone,
+          partyGstin,
+          partyCity,
+          dueDate,
           payload.notes || '',
           payload.idempotencyKey || null,
           actor.id
@@ -607,6 +638,10 @@ export function createPhase2PostgresRepository(pool, config) {
           gstRatePercent: gstRate
         });
 
+        // Snapshot actual lot cost for accurate profit calculation
+        const unitCostPerBag = Number(lot.unit_cost_per_bag || 0);
+        const costAmount = Number((Number(item.bags) * unitCostPerBag).toFixed(2));
+
         subtotal = Number((subtotal + totals.taxableAmount).toFixed(2));
         gstTotal = Number((gstTotal + totals.gstAmount).toFixed(2));
         grandTotal = Number((grandTotal + totals.lineTotal).toFixed(2));
@@ -616,9 +651,10 @@ export function createPhase2PostgresRepository(pool, config) {
           `INSERT INTO invoice_items (
              invoice_id, lot_id, description, lot_number, rice_mill,
              bag_size_kg, bags, total_kg, rate_per_bag, hsn_code,
-             gst_rate_percent, taxable_amount, gst_amount, line_total
+             gst_rate_percent, taxable_amount, gst_amount, line_total,
+             unit_cost_per_bag, cost_amount
            )
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
            RETURNING *`,
           [
             invoice.id,
@@ -634,7 +670,9 @@ export function createPhase2PostgresRepository(pool, config) {
             gstRate,
             totals.taxableAmount,
             totals.gstAmount,
-            totals.lineTotal
+            totals.lineTotal,
+            unitCostPerBag,
+            costAmount
           ]
         );
         insertedItems.push(itemRes.rows[0]);
@@ -651,8 +689,8 @@ export function createPhase2PostgresRepository(pool, config) {
             txCode,
             payload.invoiceType,
             lot.id,
-            payload.partyName,
-            payload.partyPhone || '',
+            partyName,
+            partyPhone,
             delta,
             lot.bag_size_kg,
             totals.totalKg,
@@ -662,6 +700,29 @@ export function createPhase2PostgresRepository(pool, config) {
             actor.id
           ]
         );
+      }
+
+      if (resolvedPartyId && payload.invoiceType === 'sale' && partyCreditLimit > 0) {
+        const balRes = await client.query(
+          `SELECT COALESCE(SUM(
+             CASE WHEN invoice_type = 'sale' THEN (grand_total - paid_amount)
+                  WHEN invoice_type = 'sale_return' THEN -(grand_total - paid_amount)
+                  ELSE 0 END
+           ), 0) AS current_outstanding
+           FROM invoices
+           WHERE party_id = $1 AND status = 'issued' AND id <> $2`,
+          [resolvedPartyId, invoice.id]
+        );
+        const currentOutstanding = Number(balRes.rows[0].current_outstanding || 0);
+        const projected = currentOutstanding + grandTotal;
+        const canOverride = Boolean(payload.allowCreditOverride && actor.role === 'owner');
+        if (projected > partyCreditLimit && !canOverride) {
+          const err = new ValidationError(
+            `Credit limit exceeded for ${partyName}: limit INR ${partyCreditLimit.toFixed(2)}, current due INR ${currentOutstanding.toFixed(2)}, this invoice INR ${grandTotal.toFixed(2)}.`
+          );
+          err.code = 'CREDIT_LIMIT_EXCEEDED';
+          throw err;
+        }
       }
 
       const finalInvRes = await client.query(

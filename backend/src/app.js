@@ -11,8 +11,9 @@ import { createSettingsRouter } from './routes/settings.js';
 import { createStockRouter } from './routes/stock.js';
 import { createInvoicesRouter } from './routes/invoices.js';
 import { createEnquiriesAdminRouter } from './routes/enquiries.js';
+import { createMoneyRouter } from './routes/money.js';
 
-export function createApp({ repository, phase2Repo = null, config, fetchImpl = fetch }) {
+export function createApp({ repository, phase2Repo = null, phase3Repo = null, config, fetchImpl = fetch }) {
   const app = express();
 
   app.set('trust proxy', 1);
@@ -53,6 +54,10 @@ export function createApp({ repository, phase2Repo = null, config, fetchImpl = f
       createInvoicesRouter({ phase2Repo, publicRepo: repository, config })
     );
     app.use('/api/enquiries', createEnquiriesAdminRouter({ phase2Repo, config }));
+  }
+
+  if (phase3Repo) {
+    app.use('/api/money', createMoneyRouter({ phase3Repo, publicRepo: repository, config }));
   }
 
   app.use(notFoundHandler);
